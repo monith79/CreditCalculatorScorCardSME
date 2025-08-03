@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Credit Scoring Calculator</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hanuman:wght@400;700&family=Koulen&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="calculator-window">
+        <header class="app-header">
+            <h1>ឥណទានឥណទានគាំទ្រការគណនា (Credit Scoring Calculator)</h1>
+        </header>
+
+        <main class="content-area">
+            <h2 class="content-title">ប្រភេទនៃម៉ាស៊ីនគិតលេខ (Type of Calculators)</h2>
+
+            <div class="loan-options">
+                <div class="loan-option">
+                    <!-- Added ID to this button -->
+                    <button class="loan-button" id="btnStaffLoan">Staff Loan</button>
+                    <span class="loan-description">ឥណទានបុគ្គលិក</span>
+                </div>
+                <div class="loan-option">
+                    <button class="loan-button">Staff Housing Loan</button>
+                    <span class="loan-description">ឥណទានគេហដ្ឋានបុគ្គលិក</span>
+                </div>
+                <div class="loan-option">
+                    <button class="loan-button">Personal and Others</button>
+                    <span class="loan-description">ឥណទានសម្រាប់ប្រើប្រាស់ផ្ទាល់ខ្លួន និងឥណទានផ្សេងៗ</span>
+                </div>
+                <div class="loan-option">
+                    <button class="loan-button">Home Improvement Loan</button>
+                    <span class="loan-description">ឥណទានកែលម្អគេហដ្ឋាន</span>
+                </div>
+                <div class="loan-option">
+                    <button class="loan-button">Public Housing Loan</button>
+                    <span class="loan-description">ឥណទានគេហដ្ឋាន</span>
+                </div>
+                <div class="loan-option">
+                    <button class="loan-button">Credit Card</button>
+                    <span class="loan-description">បណ្ណឥណទាន Visa, Master, Consumer Card</span>
+                </div>
+                <div class="loan-option">
+                    <button class="loan-button">Micro Enterprises Loan</button>
+                    <span class="loan-description">ឥណទានសហគ្រាសខ្នាតតូចបំផុត</span>
+                </div>
+                <div class="loan-option">
+                    <button class="loan-button">ACLEDA Mobile Merchants</button>
+                    <span class="loan-description">ឥណទានសម្រាប់អាជីវករតាមរយៈទូរស័ព្ទចល័ត</span>
+                </div>
+            </div>
+
+            <aside class="help-widget">
+                <button class="help-button-main">?</button>
+                <p class="help-text">ជំនួយ</p>
+                <div class="help-button-secondary"></div>
+            </aside>
+        </main>
+
+        <footer class="app-footer">
+            <span class="footer-left">នាយកដ្ឋានវិភាគទិន្នន័យឥណទាន (Credit Data Analytics Division)</span>
+            <span class="footer-right">Version V2.0</span>
+        </footer>
+    </div>
+
+    <script>
+        // Simple navigation to the new page
+        document.getElementById('btnStaffLoan').addEventListener('click', function() {
+            window.location.href = 'staff-loan.html';
+        });
+    </script>
+
+</body>
+</html>

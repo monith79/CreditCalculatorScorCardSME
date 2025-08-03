@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Staff Loan - Scorecard Calculator</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hanuman:wght@400;700&family=Koulen&display=swap" rel="stylesheet">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+    <div class="staff-loan-container">
+        <header class="staff-loan-header">
+            <h2>សូមបញ្ចូលព័ត៌មានអតិថិជន និងព័ត៌មានឥណទាន</h2>
+        </header>
+
+        <section class="client-info-section">
+            <div class="client-form">
+                <div class="form-row">
+                    <label for="client-name">Client Name:</label>
+                    <input type="text" id="client-name" placeholder="Enter client's name">
+                </div>
+                <div class="form-row">
+                    <label for="cif">CIF:</label>
+                    <input type="number" id="cif" placeholder="Enter CIF number">
+                </div>
+                <div class="form-row">
+                    <label for="client-dob">Date of Birth:</label>
+                    <input type="date" id="client-dob">
+                </div>
+                <div class="form-row">
+                    <label for="bank-act-open-date">Date of Opening Bank Account:</label>
+                    <input type="date" id="bank-act-open-date">
+                </div>
+                <div class="form-row">
+                    <label for="loan-size-usd">Loan Size in USD:</label>
+                    <input type="number" id="loan-size-usd" step="0.01" placeholder="e.g., 5000.00">
+                </div>
+                 <div class="form-row">
+                    <label for="loan-tenure">Tenure:</label>
+                    <input type="number" id="loan-tenure" placeholder="e.g., 12">
+                </div>
+                <div class="form-row">
+                    <label for="rate-per-year">Rate Per Year (%):</label>
+                    <input type="number" id="rate-per-year" step="0.01" placeholder="e.g., 5.5">
+                </div>
+                <div class="form-row">
+                    <label for="annual-income">Annual Income:</label>
+                    <input type="number" id="annual-income" step="0.01" placeholder="e.g., 12000.00">
+                </div>
+            </div>
+            <div class="form-actions">
+                <button class="action-btn" id="btnHome"><i class="fas fa-home"></i><span class="btn-text">HOME</span></button>
+                <button class="action-btn" id="btnDelete"><i class="fas fa-trash-alt"></i><span class="btn-text">DELETE</span></button>
+                <button class="action-btn" id="btnSave"><i class="fas fa-save"></i><span class="btn-text">SAVE</span></button>
+                <button class="action-btn" id="btnPrint"><i class="fas fa-print"></i><span class="btn-text">PRINT</span></button>
+                <button class="action-btn" id="btnList"><i class="fas fa-list"></i><span class="btn-text">LIST</span></button>
+            </div>
+        </section>
+
+        <section class="scorecard-section">
+            <div class="scorecard-header">
+                 <p>ដំណាក់កាលទី១៖ គណនាពិន្ទុឥណទានរបស់អតិថិជនស្របតាមក្រឹត្យវាយតម្លៃឥណទានស្វ័យប្រវត្តិ។</p>
+                 <p id="current-date-display">ថ្ងៃខែឆ្នាំធ្វើបច្ចុប្បន្នភាព៖</p>
+            </div>
+            <h3 class="scorecard-title">Scorecard Calculator (Staff_Loan)</h3>
+            <div class="scorecard-info">
+                <span>Client Name: <span class="value" id="display-client-name">ClientName</span></span>
+                <span>CIF: <span class="value" id="display-cif">#######</span></span>
+            </div>
+            <div class="table-wrapper">
+                <table class="scorecard-table">
+                    <thead>
+                        <tr>
+                            <th>Risk Level</th>
+                            <th>Cut Off Value</th>
+                            <th>Total Count</th>
+                            <th>Actual Default</th>
+                            <th>ODR</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>risk_level_1</td><td>&lt;= 0.0002</td><td>8,407</td><td>2</td><td>0.0238%</td></tr>
+                        <tr><td>risk_level_2</td><td>&lt;= 0.0004</td><td>8,407</td><td>9</td><td>0.1071%</td></tr>
+                        <tr><td>risk_level_3</td><td>&lt;= 0.0007</td><td>12,612</td><td>5</td><td>0.0396%</td></tr>
+                        <tr><td>risk_level_4</td><td>&lt;= 0.0011</td><td>12,609</td><td>11</td><td>0.0872%</td></tr>
+                        <tr><td>risk_level_5</td><td>&lt;= 0.0017</td><td>12,610</td><td>14</td><td>0.1110%</td></tr>
+                        <tr><td>risk_level_6</td><td>&lt;= 0.0041</td><td>16,819</td><td>41</td><td>0.2438%</td></tr>
+                        <tr><td>risk_level_7</td><td>&gt; 0.0041</td><td>12,605</td><td>160</td><td>1.2693%</td></tr>
+                    </tbody>
+                    <tfoot>
+                        <tr><td colspan="2"></td><td>84,069</td><td>242</td><td>0.2879%</td></tr>
+                    </tfoot>
+                </table>
+            </div>
+        </section>
+
+        <section class="variables-section">
+            <div class="table-wrapper">
+                <table class="variables-table">
+                     <thead>
+                        <tr>
+                            <th>Variables</th>
+                            <th>Coefficient</th>
+                            <th>Estimates</th>
+                            <th>Input</th>
+                            <th>Information</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>cus_age_grp</td>
+                            <td id="coeff-cus_age_grp">0.0000</td>
+                            <td id="est-cus_age_grp">0.0000</td>
+                            <td id="input-cus_age_grp"></td>
+                            <td id="info-cus_age_grp">0</td>
+                        </tr>
+                        <tr>
+                            <td>relationship_age_grp</td>
+                            <td id="coeff-relationship_age_grp">0.0000</td>
+                            <td id="est-relationship_age_grp">0.0000</td>
+                            <td id="input-relationship_age_grp"></td>
+                            <td id="info-relationship_age_grp">0</td>
+                        </tr>
+                        <tr>
+                            <td>total_revenue_grp</td>
+                            <td id="coeff-total_revenue_grp">0.0000</td>
+                            <td id="est-total_revenue_grp">0.0000</td>
+                            <td id="input-total_revenue_grp"></td>
+                            <td id="info-total_revenue_grp">0.00</td>
+                        </tr>
+                        <tr>
+                            <td>approved_limit_grp</td>
+                            <td id="coeff-approved_limit_grp">0.0000</td>
+                            <td id="est-approved_limit_grp">0.0000</td>
+                            <td id="input-approved_limit_grp"></td>
+                            <td id="info-approved_limit_grp">0.00</td>
+                        </tr>
+                        <tr>
+                            <td>inst_amt_grp</td>
+                            <td id="coeff-inst_amt_grp">0.0000</td>
+                            <td id="est-inst_amt_grp">0.0000</td>
+                            <td id="input-inst_amt_grp"></td>
+                            <td id="info-inst_amt_grp">0.00</td>
+                        </tr>
+                        <tr>
+                            <td>tenure_grp</td>
+                            <td id="coeff-tenure_grp">0.0000</td>
+                            <td id="est-tenure_grp">0.0000</td>
+                            <td id="input-tenure_grp"></td>
+                            <td id="info-tenure_grp">0</td>
+                        </tr>
+                        <tr>
+                            <td>prn_amt_grp</td>
+                            <td id="coeff-prn_amt_grp">0.0000</td>
+                            <td id="est-prn_amt_grp">0.0000</td>
+                            <td id="input-prn_amt_grp"></td>
+                            <td id="info-prn_amt_grp">0.00</td>
+                        </tr>
+                         <tr>
+                            <td>payment_amt_grp</td>
+                            <td id="coeff-payment_amt_grp">0.0000</td>
+                            <td id="est-payment_amt_grp">0.0000</td>
+                            <td id="input-payment_amt_grp"></td>
+                            <td id="info-payment_amt_grp">0.00</td>
+                        </tr>
+                        <tr>
+                            <td>outstanding_grp</td>
+                            <td id="coeff-outstanding_grp">0.0000</td>
+                            <td id="est-outstanding_grp">0.0000</td>
+                            <td id="input-outstanding_grp"></td>
+                            <td id="info-outstanding_grp">0.00</td>
+                        </tr>
+                        <tr>
+                            <td>(Intercept)</td>
+                            <td id="intercept-value">-8.1069</td>
+                            <td id="est-intercept-value">-8.1069</td>
+                            <td></td>
+                            <td></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="final-score-section">
+            <div class="score-row">
+                <label>FINAL SCORE</label>
+                <input type="text" id="final-score" readonly>
+            </div>
+            <div class="score-row">
+                <label>RISK LEVEL</label>
+                <input type="text" id="risk-level" readonly>
+            </div>
+        </section>
+
+        <section class="recommendation-section">
+            <div class="rec-row">
+                <div class="rec-input-group">
+                    <label for="recommendation-text">Recommend on scoring result:</label>
+                    <textarea id="recommendation-text" rows="4" placeholder="Enter recommendation..."></textarea>
+                </div>
+                <div class="rec-signature-group">
+                    <input type="text" id="recommendation-signature">
+                    <label for="recommendation-signature">Name and Signature</label>
+                </div>
+            </div>
+            <div class="rec-row">
+                <div class="rec-input-group">
+                    <label for="override-text">Override Reasons/justification:</label>
+                    <textarea id="override-text" rows="4" placeholder="Enter justification..."></textarea>
+                </div>
+                <div class="rec-signature-group">
+                    <input type="text" id="override-signature">
+                    <label for="override-signature">Name and Signature</label>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- ADDED: Toast Notification Element -->
+    <div id="toast-notification" class="toast">
+        <p id="toast-message"></p>
+    </div>
+    
+    <!-- Link to the external JavaScript file -->
+    <script src="staff-loan.js" defer></script>
+
+</body>
+</html>

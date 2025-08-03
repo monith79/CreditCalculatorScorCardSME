@@ -1,0 +1,462 @@
+/* Import Google Fonts for better Khmer script rendering */
+@import url('https://fonts.googleapis.com/css2?family=Hanuman:wght@400;700&family=Koulen&display=swap');
+
+/* --- General Body Styles --- */
+body {
+    background-color: #d0d0d0;
+    font-family: 'Hanuman', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start; /* Align to top */
+    min-height: 100vh;
+    margin: 0;
+    padding: 20px;
+    box-sizing: border-box;
+    color: #333;
+}
+
+/* --- Main Calculator Window (index.html) --- */
+.calculator-window {
+    width: 850px;
+    max-width: 100%;
+    border: 1px solid #888;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    background-color: #f0f0f0;
+}
+
+.app-header {
+    background-color: #003399;
+    padding: 8px 15px;
+    border-bottom: 1px solid #000;
+}
+
+.app-header h1 {
+    color: #ffff00;
+    font-family: 'Koulen', 'Arial Black', sans-serif;
+    font-size: 1.4rem;
+    text-align: center;
+    margin: 0;
+    font-weight: bold;
+}
+
+.content-area {
+    padding: 20px 30px;
+    position: relative;
+}
+
+.content-title {
+    color: #003399;
+    font-size: 1.1rem;
+    margin: 0 0 25px 0;
+    font-weight: bold;
+}
+
+.loan-option {
+    display: flex;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.loan-button {
+    width: 220px;
+    padding: 8px 12px;
+    background-color: #e0e0e0;
+    border: 1px solid #7b7b7b;
+    border-style: outset;
+    font-size: 1rem;
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    text-align: left;
+    cursor: pointer;
+}
+
+.loan-button:active {
+    border-style: inset;
+}
+
+.loan-description {
+    margin-left: 20px;
+    font-size: 1rem;
+}
+
+.help-widget {
+    position: absolute;
+    top: 25px;
+    right: 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.help-button-main {
+    width: 70px;
+    height: 70px;
+    background-color: #e0e0e0;
+    border: 2px outset #7b7b7b;
+    border-radius: 8px;
+    font-size: 3rem;
+    font-weight: bold;
+    color: #555;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding-bottom: 5px;
+}
+
+.help-text {
+    color: #CC0000;
+    font-weight: bold;
+    font-size: 1rem;
+    margin: 8px 0;
+}
+
+.help-button-secondary {
+    width: 35px;
+    height: 35px;
+    background-color: #e0e0e0;
+    border: 2px outset #7b7b7b;
+    border-radius: 50%;
+}
+
+.app-footer {
+    background-color: #003399;
+    color: white;
+    padding: 8px 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.9rem;
+}
+
+
+/* --- Staff Loan Page Styles (staff-loan.html) --- */
+.staff-loan-container {
+    width: 950px;
+    max-width: 100%;
+    background-color: #fff;
+    border: 1px solid #ccc;
+}
+
+.staff-loan-header {
+    background-color: #003399;
+    color: #ffff00;
+    padding: 8px;
+    text-align: center;
+}
+
+.staff-loan-header h2 {
+    margin: 0;
+    font-size: 1.3rem;
+    font-family: 'Koulen', sans-serif;
+}
+
+.client-info-section {
+    display: flex;
+    background-color: #808080;
+    padding: 20px;
+    gap: 20px;
+}
+
+.client-form {
+    flex-grow: 1;
+}
+
+.form-row {
+    display: flex;
+    align-items: center;
+    margin-bottom: 5px;
+}
+
+.form-row label {
+    width: 200px;
+    color: white;
+    font-size: 0.9rem;
+}
+
+.client-form .form-row input {
+    width: 300px;
+    box-sizing: border-box;
+    background-color: #c0c0c0;
+    border: 1px solid #333;
+    padding: 4px 6px;
+    font-family: 'Hanuman', sans-serif;
+}
+
+.form-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.action-btn {
+    background-color: #d3d3d3;
+    border: 1px outset #aaa;
+    width: 80px;
+    height: 35px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+}
+.action-btn .btn-text {
+    font-size: 0.7rem;
+    margin-left: 5px;
+}
+
+
+.scorecard-section {
+    padding: 15px;
+    border-bottom: 2px solid #003399;
+}
+
+.scorecard-header {
+    text-align: center;
+    font-size: 0.9rem;
+    color: #003399;
+    margin-bottom: 15px;
+}
+.scorecard-header p {
+    margin: 2px 0;
+}
+
+.scorecard-title {
+    text-align: center;
+    font-size: 1.2rem;
+    font-weight: bold;
+    background-color: #003399;
+    color: white;
+    padding: 5px;
+    margin: 0 0 10px 0;
+}
+
+.scorecard-info {
+    display: flex;
+    justify-content: space-between;
+    padding: 0 20px;
+    margin-bottom: 10px;
+    font-weight: bold;
+}
+.scorecard-info .value {
+    color: #003399;
+}
+
+.scorecard-table, .variables-table, .list-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+}
+
+.scorecard-table th, .scorecard-table td,
+.variables-table th, .variables-table td,
+.list-table th, .list-table td {
+    border: 1px solid #003399;
+    padding: 5px 8px;
+    text-align: center;
+}
+
+.scorecard-table th, .variables-table th, .list-table th {
+    background-color: #003399;
+    color: white;
+}
+.scorecard-table tfoot td {
+    font-weight: bold;
+}
+.scorecard-table td:first-child, .list-table td:first-child {
+    text-align: left;
+}
+
+.variables-section {
+    padding: 15px;
+}
+
+.variables-table td {
+    text-align: right;
+}
+.variables-table td:first-child {
+    text-align: left;
+    font-weight: bold;
+}
+.variables-table input {
+    width: 100%;
+    border: 1px solid #aaa;
+    background-color: #FFFF00; /* Yellow background */
+    text-align: right;
+    padding: 3px;
+    box-sizing: border-box;
+}
+
+.final-score-section {
+    display: flex;
+    justify-content: flex-end;
+    padding: 10px 15px;
+    gap: 20px;
+    background-color: #d3d3d3;
+    border-top: 1px solid #999;
+    border-bottom: 1px solid #999;
+}
+
+.score-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.score-row label {
+    font-weight: bold;
+}
+
+.score-row input {
+    width: 150px;
+    border: 1px solid #777;
+    padding: 4px;
+}
+
+.recommendation-section {
+    padding: 20px 15px;
+}
+
+.recommendation-section .rec-row {
+    display: flex;
+    gap: 20px;
+    align-items: flex-end;
+    margin-bottom: 20px;
+    padding-bottom: 20px;
+    border-bottom: 1px dotted #ccc;
+}
+
+.recommendation-section .rec-input-group {
+    flex-grow: 1;
+}
+
+.recommendation-section .rec-row label {
+    margin-bottom: 8px;
+    display: block;
+    font-weight: bold;
+}
+
+.recommendation-section textarea {
+    width: 100%;
+    padding: 8px;
+    box-sizing: border-box;
+    border: 1px solid #999;
+    font-family: 'Hanuman', sans-serif;
+    font-size: 1rem;
+    resize: vertical;
+    min-height: 80px;
+}
+
+.recommendation-section .rec-signature-group {
+    width: 250px;
+    flex-shrink: 0;
+}
+
+.recommendation-section .rec-signature-group input {
+    width: 100%;
+    padding: 8px;
+    box-sizing: border-box;
+    border: 1px solid #999;
+    border-top: none;
+    border-left: none;
+    border-right: none;
+    border-bottom-style: dotted;
+    font-family: 'Hanuman', sans-serif;
+    font-size: 1rem;
+    text-align: center;
+}
+
+.recommendation-section .rec-signature-group label {
+    font-size: 0.9rem;
+    text-align: center;
+    font-weight: normal;
+}
+
+.table-wrapper {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.list-section {
+    padding: 20px;
+}
+
+.form-actions-list {
+    padding: 20px;
+    display: flex;
+    justify-content: flex-start;
+}
+
+/* --- FIXED: Toast Notification Styles --- */
+.toast {
+    position: fixed;
+    bottom: -100px; /* Start off-screen */
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #333;
+    color: white;
+    padding: 16px;
+    border-radius: 8px;
+    z-index: 2000;
+    font-size: 1rem;
+    transition: bottom 0.5s ease-in-out;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+.toast.show {
+    bottom: 30px; /* Slide in */
+}
+
+
+/* Responsive Styles for Mobile Devices */
+@media (max-width: 768px) {
+    .client-info-section {
+        flex-direction: column;
+    }
+
+    .client-form .form-row {
+        flex-direction: column;
+        align-items: flex-start;
+        margin-bottom: 15px;
+    }
+
+    .client-form .form-row label {
+        margin-bottom: 5px;
+    }
+
+    .client-form .form-row input {
+        width: 100%;
+    }
+
+    .form-actions {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+        margin-top: 20px;
+        gap: 5px;
+    }
+    .form-actions .action-btn {
+        flex-grow: 1;
+    }
+
+    .scorecard-info {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 5px;
+    }
+
+    .variables-table td, .variables-table th,
+    .scorecard-table td, .scorecard-table th,
+    .list-table td, .list-table th {
+        white-space: nowrap;
+    }
+
+    .recommendation-section .rec-row {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .recommendation-section .rec-signature-group {
+        width: 100%;
+        margin-top: 15px;
+    }
+}
